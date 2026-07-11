@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Folder, FileCode, Play, Terminal, ChevronDown, ChevronRight, 
+import {
+  Folder, FileCode, Play, Terminal, ChevronDown, ChevronRight,
   Flame, HelpCircle, Activity, Sparkles, CheckCircle2, AlertTriangle, AlertCircle
 } from 'lucide-react';
 
@@ -14,7 +14,7 @@ export default function Dashboard({ selectedRepoId, repos, onRepoSelect }) {
   const [loadingExpl, setLoadingExpl] = useState(false);
   const [analytics, setAnalytics] = useState(null);
   const [loadingAnalytics, setLoadingAnalytics] = useState(false);
-  
+
   // Predictor state
   const [pTitle, setPTitle] = useState('');
   const [pBody, setPBody] = useState('');
@@ -166,8 +166,8 @@ export default function Dashboard({ selectedRepoId, repos, onRepoSelect }) {
           <h2 style={{ fontSize: '1.4rem' }}>{selectedRepo.owner}/{selectedRepo.name}</h2>
         </div>
         <div>
-          <select 
-            className="select-input" 
+          <select
+            className="select-input"
             style={{ width: '220px' }}
             value={selectedRepo.id}
             onChange={(e) => onRepoSelect(e.target.value)}
@@ -182,16 +182,17 @@ export default function Dashboard({ selectedRepoId, repos, onRepoSelect }) {
       {/* Tab bar */}
       <div className="tab-bar">
         {[
-          { id: 'overview', label: '📝 Overview' },
-          { id: 'explorer', label: '💻 Code Explorer' },
-          { id: 'analytics', label: '📊 Analytics' },
-          { id: 'predictor', label: '🔮 AI Predictor' }
+          { id: 'overview', label: 'Overview', icon: Folder },
+          { id: 'explorer', label: 'Code Explorer', icon: FileCode },
+          { id: 'analytics', label: 'Analytics', icon: Activity },
+          { id: 'predictor', label: 'AI Predictor', icon: Sparkles }
         ].map(t => (
           <button
             key={t.id}
             className={`tab-btn${activeTab === t.id ? ' active' : ''}`}
             onClick={() => setActiveTab(t.id)}
           >
+            <t.icon size={15} />
             {t.label}
           </button>
         ))}
@@ -202,15 +203,15 @@ export default function Dashboard({ selectedRepoId, repos, onRepoSelect }) {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '24px', animation: 'fadeInUp 0.4s ease' }}>
           <div>
             <div className="glass-card" style={{ marginBottom: '20px' }}>
-              <h3 style={{ fontSize: '1.2rem', marginBottom: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '8px' }}>Repository Specs</h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '0.95rem' }}>
-                <div><span style={{ color: 'var(--text-secondary)' }}>Owner:</span> {selectedRepo.owner}</div>
-                <div><span style={{ color: 'var(--text-secondary)' }}>Name:</span> {selectedRepo.name}</div>
-                <div><span style={{ color: 'var(--text-secondary)' }}>Language:</span> {selectedRepo.language || 'Python'}</div>
-                <div><span style={{ color: 'var(--text-secondary)' }}>URL:</span> <code style={{ fontSize: '0.8rem' }}>{selectedRepo.clone_url}</code></div>
+              <div className="card-header"><h3 style={{ fontSize: '1.1rem' }}>Repository Specs</h3></div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '13px', fontSize: '0.95rem' }}>
+                <div><span style={{ color: 'var(--text-secondary)' }}>Owner</span><br />{selectedRepo.owner}</div>
+                <div><span style={{ color: 'var(--text-secondary)' }}>Name</span><br />{selectedRepo.name}</div>
+                <div><span style={{ color: 'var(--text-secondary)' }}>Language</span><br />{selectedRepo.language || 'Python'}</div>
+                <div><span style={{ color: 'var(--text-secondary)' }}>URL</span><br /><code style={{ fontSize: '0.8rem', wordBreak: 'break-all' }}>{selectedRepo.clone_url}</code></div>
               </div>
             </div>
-            
+
             <div className="metrics-grid stagger-in" style={{ gridTemplateColumns: '1fr' }}>
               <div className="metric-card animate-in">
                 <div className="metric-label">⭐ Stars</div>
@@ -229,13 +230,13 @@ export default function Dashboard({ selectedRepoId, repos, onRepoSelect }) {
 
           <div>
             <div className="glass-card">
-              <h3 style={{ fontSize: '1.2rem', marginBottom: '16px', borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '8px' }}>AI Repository Summary</h3>
+              <div className="card-header"><h3 style={{ fontSize: '1.1rem' }}><Sparkles size={17} style={{ color: '#818cf8' }} /> AI Repository Summary</h3></div>
               {selectedRepo.summary ? (
-                <div style={{ lineHeight: '1.6', fontSize: '0.98rem', color: '#e2e8f0', whiteSpace: 'pre-wrap' }}>
+                <div style={{ lineHeight: '1.7', fontSize: '0.98rem', color: '#e2e8f0', whiteSpace: 'pre-wrap' }}>
                   {selectedRepo.summary}
                 </div>
               ) : (
-                <div style={{ color: 'var(--text-secondary)' }}>No summary generated yet.</div>
+                <div className="empty-state" style={{ padding: '20px' }}>No summary generated yet.</div>
               )}
             </div>
           </div>
@@ -246,30 +247,14 @@ export default function Dashboard({ selectedRepoId, repos, onRepoSelect }) {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 2.2fr', gap: '24px', animation: 'fadeInUp 0.4s ease' }}>
           <div>
             <div className="glass-card" style={{ height: 'fit-content' }}>
-              <h3 style={{ fontSize: '1.1rem', marginBottom: '16px' }}>Codebase Files</h3>
-              <div style={{ maxHeight: '400px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              <div className="card-header"><h3 style={{ fontSize: '1.05rem' }}>Codebase Files</h3></div>
+              <div style={{ maxHeight: '400px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '3px' }}>
                 {files.map(f => (
                   <button
                     key={f}
                     onClick={() => handleFileSelect(f)}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      padding: '10px 12px',
-                      background: selectedFile === f ? 'rgba(99, 102, 241, 0.15)' : 'none',
-                      border: 'none',
-                      borderRadius: '8px',
-                      color: selectedFile === f ? '#a5b4fc' : '#cbd5e1',
-                      textAlign: 'left',
-                      cursor: 'pointer',
-                      fontSize: '0.88rem',
-                      width: '100%',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap',
-                      transition: 'all 0.2s ease'
-                    }}
+                    className={`file-row${selectedFile === f ? ' active' : ''}`}
+                    style={{ color: selectedFile === f ? '#a5b4fc' : '#cbd5e1' }}
                   >
                     <FileCode size={15} style={{ flexShrink: 0 }} />
                     {f}
@@ -283,16 +268,16 @@ export default function Dashboard({ selectedRepoId, repos, onRepoSelect }) {
             {selectedFile ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                 <div className="glass-card" style={{ margin: 0 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                    <h3 style={{ fontSize: '1.1rem' }}>Code Viewer: <span style={{ color: '#818cf8' }}>{selectedFile}</span></h3>
-                    <button onClick={handleExplain} className="btn-primary" style={{ padding: '8px 16px', fontSize: '0.85rem' }} disabled={loadingExpl}>
-                      {loadingExpl ? 'Analyzing File...' : '💡 Generate AI Explanation'}
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', gap: '16px', flexWrap: 'wrap' }}>
+                    <h3 style={{ fontSize: '1.1rem', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>Code Viewer: <span style={{ color: '#818cf8' }}>{selectedFile}</span></h3>
+                    <button onClick={handleExplain} className="btn-primary" style={{ padding: '8px 16px', fontSize: '0.85rem', flexShrink: 0 }} disabled={loadingExpl}>
+                      <Sparkles size={14} /> {loadingExpl ? 'Analyzing File...' : 'Generate AI Explanation'}
                     </button>
                   </div>
 
                   <div className="code-block-wrapper">
                     <div className="code-header">
-                      <span>Source Code</span>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><FileCode size={13} /> Source Code</span>
                     </div>
                     <pre style={{ maxHeight: '350px' }}>
                       <code>{codeContent || 'Loading content...'}</code>
@@ -301,11 +286,11 @@ export default function Dashboard({ selectedRepoId, repos, onRepoSelect }) {
                 </div>
 
                 {explanation && (
-                  <div className="glass-card" style={{ borderLeft: '4px solid #818cf8', margin: 0, animation: 'fadeInUp 0.3s ease' }}>
-                    <h4 style={{ color: '#818cf8', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <div className="glass-card" style={{ borderLeft: '3px solid #818cf8', margin: 0, animation: 'fadeInUp 0.3s ease' }}>
+                    <h4 style={{ color: '#818cf8', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.95rem' }}>
                       <Sparkles size={16} /> AI Explanation Summary
                     </h4>
-                    <p style={{ lineHeight: '1.6', color: '#cbd5e1', fontSize: '0.95rem', whiteSpace: 'pre-wrap' }}>
+                    <p style={{ lineHeight: '1.7', color: '#cbd5e1', fontSize: '0.95rem', whiteSpace: 'pre-wrap' }}>
                       {explanation}
                     </p>
                   </div>
@@ -344,35 +329,34 @@ export default function Dashboard({ selectedRepoId, repos, onRepoSelect }) {
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
                 {/* Hot Files list */}
                 <div className="glass-card">
-                  <h3 style={{ fontSize: '1.2rem', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <Flame style={{ color: '#ef4444' }} size={20} /> Hot Files (Touched in Bug-Fixes)
-                  </h3>
-                  
+                  <div className="card-header">
+                    <h3 style={{ fontSize: '1.1rem' }}><Flame style={{ color: '#ef4444' }} size={18} /> Hot Files (Touched in Bug-Fixes)</h3>
+                  </div>
+
                   {analytics.hot_files && analytics.hot_files.length > 0 ? (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                       {analytics.hot_files.map((file, idx) => (
-                        <div key={idx} style={{ padding: '12px 16px', background: 'rgba(239, 68, 68, 0.05)', border: '1px solid rgba(239, 68, 68, 0.15)', borderRadius: '10px' }}>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
-                            <span style={{ fontWeight: '500', fontSize: '0.92rem', color: '#fca5a5' }}>{file.file_path}</span>
-                            <span style={{ fontSize: '0.85rem', fontWeight: 'bold', color: '#fca5a5' }}>🔥 {file.bug_fixes} fixes</span>
+                        <div key={idx} style={{ padding: '12px 16px', background: 'rgba(239, 68, 68, 0.05)', border: '1px solid rgba(239, 68, 68, 0.15)', borderRadius: '10px', transition: 'var(--transition-fast)' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '10px', marginBottom: '8px' }}>
+                            <span style={{ fontWeight: '500', fontSize: '0.92rem', color: '#fca5a5', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.file_path}</span>
+                            <span style={{ fontSize: '0.82rem', fontWeight: '700', color: '#fca5a5', flexShrink: 0 }}>🔥 {file.bug_fixes} fixes</span>
                           </div>
-                          {/* Visual progress bar */}
-                          <div style={{ height: '5px', background: 'rgba(255,255,255,0.05)', borderRadius: '2px', overflow: 'hidden' }}>
-                            <div style={{ height: '100%', background: '#ef4444', width: `${Math.min(100, (file.bug_fixes / (analytics.hot_files[0].bug_fixes || 1)) * 100)}%` }}></div>
+                          <div className="progress-track">
+                            <div className="progress-fill" style={{ background: 'linear-gradient(90deg, #f87171, #ef4444)', width: `${Math.min(100, (file.bug_fixes / (analytics.hot_files[0].bug_fixes || 1)) * 100)}%` }}></div>
                           </div>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <div style={{ color: 'var(--text-secondary)' }}>No bug-fixing commits identified in git history.</div>
+                    <div className="empty-state" style={{ padding: '20px' }}>No bug-fixing commits identified in git history.</div>
                   )}
                 </div>
 
                 {/* KMeans Clusters list */}
                 <div className="glass-card">
-                  <h3 style={{ fontSize: '1.2rem', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <Activity style={{ color: '#a5b4fc' }} size={20} /> Issue Themes (Unsupervised Clusters)
-                  </h3>
+                  <div className="card-header">
+                    <h3 style={{ fontSize: '1.1rem' }}><Activity style={{ color: '#a5b4fc' }} size={18} /> Issue Themes (Unsupervised Clusters)</h3>
+                  </div>
 
                   {analytics.clusters && analytics.clusters.length > 0 ? (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -469,7 +453,7 @@ export default function Dashboard({ selectedRepoId, repos, onRepoSelect }) {
             {prediction && (
               <div style={{ marginTop: '30px', padding: '20px', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '12px', animation: 'fadeInUp 0.3s ease' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
-                  
+
                   {/* Category result */}
                   <div>
                     <h4 style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '8px', textTransform: 'uppercase' }}>Predicted Category Label</h4>
