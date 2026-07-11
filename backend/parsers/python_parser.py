@@ -21,6 +21,8 @@ class PythonParser(ast.NodeVisitor):
 
     def parse_file(self, file_path: str):
 
+        self.documents = []
+        self.current_class = None
         self.file_path = file_path
 
         with open(file_path, "r", encoding="utf-8") as f:

@@ -37,6 +37,8 @@ class Repository(Base):
 
     updated_at = Column(DateTime)
 
+    summary = Column(String)
+
     # Relationships
     issues = relationship("Issue", back_populates="repository")
     commits = relationship("Commit", back_populates="repository")
@@ -92,3 +94,11 @@ class Commit(Base):
         "Repository",
         back_populates="commits"
     )
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True)
+    email = Column(String, unique=True, index=True)
+    hashed_password = Column(String)

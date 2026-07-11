@@ -38,3 +38,22 @@ class GroqClient:
         )
 
         return completion.choices[0].message.content
+
+    def chat_completion(
+        self,
+        messages,
+        tools=None,
+        tool_choice="auto",
+        model="llama-3.1-8b-instant"
+    ):
+        params = {
+            "model": model,
+            "messages": messages,
+            "temperature": 0.2,
+            "max_tokens": 1024
+        }
+        if tools:
+            params["tools"] = tools
+            params["tool_choice"] = tool_choice
+
+        return self.client.chat.completions.create(**params)

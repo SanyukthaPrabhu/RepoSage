@@ -2,7 +2,7 @@ from backend.services.indexing_service import IndexingService
 
 indexer = IndexingService()
 
-store = indexer.index_repository(
+store, _ = indexer.index_repository(
     "repositories/langchain"
 )
 
